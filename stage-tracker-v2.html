@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon Dossier Stage 2027 — Reine</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f0e;
+  --surface: #151918;
+  --surface2: #1c2120;
+  --border: #2a3330;
+  --accent: #c8f065;
+  --accent2: #5ef0c8;
+  --accent3: #f0a05e;
+  --text: #e8ede8;
+  --muted: #7a9088;
+  --danger: #f06565;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'DM Mono', monospace; min-height: 100vh; padding-bottom: 80px; }
+
+/* HEADER */
+header { padding: 40px 32px 28px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.header-title h1 { font-family: 'DM Serif Display', serif; font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; }
+.header-title h1 em { color: var(--accent); font-style: italic; }
+.header-title p { margin-top: 6px; color: var(--muted); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.countdown-box { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); padding: 14px 22px; text-align: center; }
+.countdown-box .count { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.countdown-box .label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+
+/* NAV */
+nav { display: flex; overflow-x: auto; border-bottom: 1px solid var(--border); padding: 0 32px; scrollbar-width: none; }
+nav::-webkit-scrollbar { display: none; }
+nav button { background: none; border: none; color: var(--muted); font-family: 'DM Mono', monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; padding: 14px 20px; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; transition: all 0.2s; }
+nav button:hover { color: var(--text); }
+nav button.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* MAIN */
+main { padding: 32px; }
+.section { display: none; }
+.section.active { display: block; }
+.section-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+.section-header h2 { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; }
+
+/* TAGS */
+.tag { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.12em; padding: 3px 9px; border-radius: 2px; }
+.tag-green { background: rgba(200,240,101,0.15); color: var(--accent); }
+.tag-blue { background: rgba(94,240,200,0.15); color: var(--accent2); }
+.tag-orange { background: rgba(240,160,94,0.15); color: var(--accent3); }
+.tag-red { background: rgba(240,101,101,0.15); color: var(--danger); }
+.tag-muted { background: rgba(122,144,136,0.15); color: var(--muted); }
+
+/* GRID */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+
+/* CARDS */
+.card { background: var(--surface); border: 1px solid var(--border); padding: 20px; transition: border-color 0.2s; position: relative; }
+.card:hover { border-color: var(--muted); }
+.card-label { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 6px; }
+.card-title { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 5px; }
+.card-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.6; }
+.card-link { display: inline-block; margin-top: 12px; font-size: 0.7rem; color: var(--accent2); text-decoration: none; letter-spacing: 0.06em; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+.card-link:hover { border-bottom-color: var(--accent2); }
+.card-accent-green { border-left: 3px solid var(--accent); }
+.card-accent-blue { border-left: 3px solid var(--accent2); }
+.card-accent-orange { border-left: 3px solid var(--accent3); }
+.card-accent-red { border-left: 3px solid var(--danger); }
+
+/* DIVIDER */
+.divider { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 7px; margin: 26px 0 14px; }
+
+/* STATS ROW */
+.stats-row { display: flex; gap: 1px; background: var(--border); margin-bottom: 28px; }
+.stat-box { flex: 1; background: var(--surface); padding: 18px; text-align: center; }
+.stat-num { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; line-height: 1; }
+.stat-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+
+/* BUTTONS */
+.add-btn { background: none; border: 1px dashed var(--border); color: var(--muted); font-family: 'DM Mono', monospace; font-size: 0.75rem; padding: 12px 18px; cursor: pointer; width: 100%; text-align: left; letter-spacing: 0.06em; transition: all 0.2s; margin-top: 10px; }
+.add-btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn-primary { background: var(--accent); color: #0d0f0e; border: none; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.78rem; padding: 11px 22px; cursor: pointer; letter-spacing: 0.06em; transition: opacity 0.2s; }
+.btn-primary:hover { opacity: 0.85; }
+.btn-secondary { background: none; border: 1px solid var(--border); color: var(--muted); font-family: 'DM Mono', monospace; font-size: 0.75rem; padding: 11px 18px; cursor: pointer; transition: border-color 0.2s; }
+.btn-secondary:hover { border-color: var(--muted); color: var(--text); }
+.btn-icon { background: none; border: none; cursor: pointer; color: var(--muted); font-size: 0.85rem; padding: 2px 6px; transition: color 0.2s; line-height: 1; }
+.btn-icon:hover { color: var(--danger); }
+.btn-icon.edit:hover { color: var(--accent2); }
+
+/* MODAL */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+.modal-overlay.open { display: flex; }
+.modal { background: var(--surface); border: 1px solid var(--border); padding: 28px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; }
+.modal h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 22px; }
+.form-field { margin-bottom: 14px; }
+.form-field label { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 5px; }
+.form-field input, .form-field select, .form-field textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); font-family: 'DM Mono', monospace; font-size: 0.8rem; padding: 9px 12px; outline: none; transition: border-color 0.2s; resize: vertical; }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--accent); }
+.form-field select option { background: var(--surface); }
+.modal-actions { display: flex; gap: 10px; margin-top: 22px; }
+
+/* =================== ROADMAP =================== */
+.timeline { position: relative; padding-left: 26px; }
+.timeline::before { content: ''; position: absolute; left: 6px; top: 8px; bottom: 0; width: 1px; background: var(--border); }
+.timeline-item { position: relative; margin-bottom: 28px; background: var(--surface); border: 1px solid var(--border); padding: 20px; }
+.timeline-item:hover { border-color: var(--muted); }
+.timeline-dot { position: absolute; left: -29px; top: 20px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--border); background: var(--bg); }
+.timeline-dot.done { background: var(--accent); border-color: var(--accent); }
+.timeline-dot.now { background: var(--accent3); border-color: var(--accent3); box-shadow: 0 0 0 4px rgba(240,160,94,0.2); }
+.timeline-dot.future { border-color: var(--muted); }
+.timeline-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.timeline-meta {}
+.timeline-period { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 4px; }
+.timeline-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; }
+.timeline-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.timeline-tasks { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
+.task-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.task-check { width: 16px; height: 16px; border: 1.5px solid var(--muted); border-radius: 2px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.15s; }
+.task-check.checked { background: var(--accent); border-color: var(--accent); }
+.task-check.checked::after { content: '✓'; font-size: 10px; color: #0d0f0e; font-weight: bold; }
+.task-text { font-size: 0.78rem; color: var(--muted); flex: 1; }
+.task-text.done-text { text-decoration: line-through; opacity: 0.5; }
+.add-task-row { display: flex; gap: 8px; margin-top: 10px; }
+.add-task-row input { flex: 1; background: var(--bg); border: 1px dashed var(--border); color: var(--text); font-family: 'DM Mono', monospace; font-size: 0.75rem; padding: 7px 10px; outline: none; }
+.add-task-row input:focus { border-color: var(--accent); border-style: solid; }
+.add-task-row button { background: none; border: 1px dashed var(--border); color: var(--muted); font-family: 'DM Mono', monospace; font-size: 0.75rem; padding: 7px 12px; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+.add-task-row button:hover { border-color: var(--accent); color: var(--accent); border-style: solid; }
+
+/* Inline edit */
+.inline-input { background: var(--bg); border: 1px solid var(--accent); color: var(--text); font-family: 'DM Mono', monospace; font-size: 0.8rem; padding: 4px 8px; outline: none; width: 100%; }
+.inline-input.title-input { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; }
+
+/* =================== SITES =================== */
+.site-card { background: var(--surface); border: 1px solid var(--border); padding: 18px; display: flex; flex-direction: column; gap: 6px; position: relative; transition: border-color 0.2s; }
+.site-card:hover { border-color: var(--muted); }
+.site-card-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.site-card-actions { display: flex; gap: 2px; }
+
+/* =================== ENTREPRISES =================== */
+.entreprise-card { background: var(--surface); border: 1px solid var(--border); padding: 18px; display: flex; align-items: center; gap: 14px; transition: border-color 0.2s; }
+.entreprise-card:hover { border-color: var(--muted); }
+.entreprise-check { width: 22px; height: 22px; border: 1.5px solid var(--muted); border-radius: 2px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.15s; }
+.entreprise-check.checked { background: var(--accent2); border-color: var(--accent2); }
+.entreprise-check.checked::after { content: '✓'; font-size: 11px; color: #0d0f0e; font-weight: bold; }
+.entreprise-info { flex: 1; }
+.entreprise-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; }
+.entreprise-sector { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+.entreprise-actions { display: flex; gap: 2px; }
+
+/* =================== COMPETENCES =================== */
+.skill-block { background: var(--surface); border: 1px solid var(--border); margin-bottom: 10px; overflow: hidden; }
+.skill-header { display: flex; align-items: center; gap: 12px; padding: 16px 18px; cursor: pointer; transition: background 0.15s; }
+.skill-header:hover { background: var(--surface2); }
+.skill-main-check { width: 20px; height: 20px; border: 1.5px solid var(--muted); border-radius: 2px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.15s; cursor: pointer; }
+.skill-main-check.checked { background: var(--accent); border-color: var(--accent); }
+.skill-main-check.checked::after { content: '✓'; font-size: 11px; color: #0d0f0e; font-weight: bold; }
+.skill-header-info { flex: 1; }
+.skill-header-name { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.88rem; }
+.skill-header-sub { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+.skill-chevron { color: var(--muted); font-size: 0.75rem; transition: transform 0.2s; flex-shrink: 0; }
+.skill-chevron.open { transform: rotate(180deg); }
+.skill-body { display: none; border-top: 1px solid var(--border); padding: 16px 18px; }
+.skill-body.open { display: block; }
+.skill-steps-title { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 10px; }
+.skill-step-row { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
+.step-check { width: 15px; height: 15px; border: 1.5px solid var(--muted); border-radius: 2px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.15s; }
+.step-check.checked { background: var(--accent2); border-color: var(--accent2); }
+.step-check.checked::after { content: '✓'; font-size: 9px; color: #0d0f0e; font-weight: bold; }
+.step-text { font-size: 0.76rem; color: var(--muted); flex: 1; }
+.step-text.done { text-decoration: line-through; opacity: 0.5; }
+.skill-notes { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); font-family: 'DM Mono', monospace; font-size: 0.76rem; padding: 10px 12px; outline: none; resize: vertical; min-height: 80px; margin-top: 12px; transition: border-color 0.2s; }
+.skill-notes:focus { border-color: var(--accent); }
+.skill-notes::placeholder { color: var(--muted); }
+
+/* PROGRESS */
+.progress-label { font-size: 0.68rem; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 4px; }
+.progress-bar { height: 3px; background: var(--border); margin-bottom: 24px; }
+.progress-fill { height: 100%; background: var(--accent); transition: width 0.4s ease; }
+
+/* =================== CANDIDATURES =================== */
+.status-group { margin-bottom: 24px; }
+.status-group-header { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.14em; padding: 8px 16px; margin-bottom: 8px; }
+.cand-row { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 6px; flex-wrap: wrap; }
+.cand-entreprise { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.88rem; min-width: 130px; }
+.cand-poste { font-size: 0.75rem; color: var(--muted); flex: 1; min-width: 120px; }
+.cand-lieu { font-size: 0.72rem; color: var(--muted); }
+.cand-date { font-size: 0.7rem; color: var(--muted); font-style: italic; white-space: nowrap; }
+.cand-status-select { background: var(--bg); border: 1px solid var(--border); color: var(--text); font-family: 'DM Mono', monospace; font-size: 0.7rem; padding: 5px 8px; cursor: pointer; outline: none; }
+.cand-actions { display: flex; gap: 4px; }
+
+.sg-postuler .status-group-header { background: rgba(122,144,136,0.1); color: var(--muted); }
+.sg-postule .status-group-header { background: rgba(94,240,200,0.1); color: var(--accent2); }
+.sg-relance .status-group-header { background: rgba(240,160,94,0.1); color: var(--accent3); }
+.sg-entretien .status-group-header { background: rgba(200,240,101,0.15); color: var(--accent); }
+.sg-refuse .status-group-header { background: rgba(240,101,101,0.1); color: var(--danger); }
+.sg-accepte .status-group-header { background: rgba(200,240,101,0.25); color: var(--accent); border: 1px solid rgba(200,240,101,0.3); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-title">
+    <h1>Dossier Stage <em>2027</em></h1>
+    <p>Énergie · Smart Systems · Data Centers — Paris IDF</p>
+  </div>
+  <div class="countdown-box">
+    <div class="count" id="countdown">—</div>
+    <div class="label">jours avant avril 2027</div>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection('roadmap',this)">🗓 Roadmap</button>
+  <button onclick="showSection('sites',this)">🔍 Sites</button>
+  <button onclick="showSection('entreprises',this)">🏢 Entreprises</button>
+  <button onclick="showSection('competences',this)">⚡ Compétences</button>
+  <button onclick="showSection('candidatures',this)">📋 Candidatures</button>
+</nav>
+
+<main>
+
+<!-- ========== ROADMAP ========== -->
+<section class="section active" id="roadmap">
+  <div class="section-header">
+    <h2>Roadmap</h2>
+    <button class="btn-primary" onclick="openModal('modal-roadmap')">+ Ajouter une étape</button>
+  </div>
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-num" style="color:var(--accent)">Avr 2027</div><div class="stat-label">Début du stage</div></div>
+    <div class="stat-box"><div class="stat-num" style="color:var(--accent2)" id="months-left">—</div><div class="stat-label">Mois restants</div></div>
+    <div class="stat-box"><div class="stat-num" style="color:var(--accent3)">Oct 26</div><div class="stat-label">Ouverture candidatures</div></div>
+  </div>
+  <div class="timeline" id="timeline-list"></div>
+</section>
+
+<!-- ========== SITES ========== -->
+<section class="section" id="sites">
+  <div class="section-header">
+    <h2>Sites de recherche</h2>
+    <button class="btn-primary" onclick="openModal('modal-site')">+ Ajouter un site</button>
+  </div>
+  <div id="sites-list"></div>
+</section>
+
+<!-- ========== ENTREPRISES ========== -->
+<section class="section" id="entreprises">
+  <div class="section-header">
+    <h2>Entreprises cibles</h2>
+    <button class="btn-primary" onclick="openModal('modal-entreprise')">+ Ajouter</button>
+  </div>
+  <div id="entreprises-list"></div>
+</section>
+
+<!-- ========== COMPETENCES ========== -->
+<section class="section" id="competences">
+  <div class="section-header">
+    <h2>Compétences</h2>
+    <button class="btn-primary" onclick="openModal('modal-skill')">+ Ajouter</button>
+  </div>
+  <div class="progress-label"><span>Progression globale</span><span id="skill-progress-text">0 / 0</span></div>
+  <div class="progress-bar"><div class="progress-fill" id="skill-progress-fill" style="width:0%"></div></div>
+  <div id="skills-list"></div>
+</section>
+
+<!-- ========== CANDIDATURES ========== -->
+<section class="section" id="candidatures">
+  <div class="section-header">
+    <h2>Candidatures</h2>
+    <button class="btn-primary" onclick="openModal('modal-cand')">+ Ajouter</button>
+  </div>
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-num" id="cs-total" style="color:var(--text)">0</div><div class="stat-label">Total</div></div>
+    <div class="stat-box"><div class="stat-num" id="cs-postule" style="color:var(--accent2)">0</div><div class="stat-label">Postulées</div></div>
+    <div class="stat-box"><div class="stat-num" id="cs-entretien" style="color:var(--accent)">0</div><div class="stat-label">Entretiens</div></div>
+    <div class="stat-box"><div class="stat-num" id="cs-accepte" style="color:var(--accent)">0</div><div class="stat-label">Acceptées 🎉</div></div>
+  </div>
+  <div id="cand-list"></div>
+</section>
+
+</main>
+
+<!-- ========== MODALS ========== -->
+
+<!-- ROADMAP MODAL -->
+<div class="modal-overlay" id="modal-roadmap">
+  <div class="modal">
+    <h3>Nouvelle étape</h3>
+    <div class="form-field"><label>Période</label><input type="text" id="rm-period" placeholder="ex: Octobre – Décembre 2026"></div>
+    <div class="form-field"><label>Titre</label><input type="text" id="rm-title" placeholder="ex: Phase candidatures actives"></div>
+    <div class="form-field"><label>Statut visuel</label>
+      <select id="rm-status">
+        <option value="now">● En cours (orange)</option>
+        <option value="future">○ À venir (gris)</option>
+        <option value="done">✓ Terminé (vert)</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="addRoadmapStep()">Ajouter</button>
+      <button class="btn-secondary" onclick="closeModal('modal-roadmap')">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- SITE MODAL -->
+<div class="modal-overlay" id="modal-site">
+  <div class="modal">
+    <h3>Ajouter un site</h3>
+    <div class="form-field"><label>Nom du site</label><input type="text" id="site-name" placeholder="ex: Glassdoor"></div>
+    <div class="form-field"><label>URL</label><input type="text" id="site-url" placeholder="ex: https://glassdoor.fr"></div>
+    <div class="form-field"><label>Description</label><input type="text" id="site-desc" placeholder="ex: Avis entreprises + offres de stage"></div>
+    <div class="form-field"><label>Catégorie</label>
+      <select id="site-cat">
+        <option value="general">Généraliste</option>
+        <option value="specialise">Spécialisé ingénieurs</option>
+        <option value="direct">Site entreprise direct</option>
+        <option value="autre">Autre</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="addSite()">Ajouter</button>
+      <button class="btn-secondary" onclick="closeModal('modal-site')">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- ENTREPRISE MODAL -->
+<div class="modal-overlay" id="modal-entreprise">
+  <div class="modal">
+    <h3>Ajouter une entreprise</h3>
+    <div class="form-field"><label>Nom</label><input type="text" id="ent-name" placeholder="ex: Total Energies"></div>
+    <div class="form-field"><label>Secteur</label><input type="text" id="ent-sector" placeholder="ex: Énergie renouvelable · Paris"></div>
+    <div class="form-field"><label>Priorité</label>
+      <select id="ent-priority">
+        <option value="1">🥇 Priorité 1 — Énergie / Automatisation</option>
+        <option value="2">🥈 Priorité 2 — Smart Building</option>
+        <option value="3">🥉 Priorité 3 — Data Centers</option>
+        <option value="4">4 — Conseil / Transition</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="addEntreprise()">Ajouter</button>
+      <button class="btn-secondary" onclick="closeModal('modal-entreprise')">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- SKILL MODAL -->
+<div class="modal-overlay" id="modal-skill">
+  <div class="modal">
+    <h3>Ajouter une compétence</h3>
+    <div class="form-field"><label>Nom</label><input type="text" id="sk-name" placeholder="ex: SCADA — bases"></div>
+    <div class="form-field"><label>Description courte</label><input type="text" id="sk-desc" placeholder="ex: Supervision industrielle · Niveau notionnel"></div>
+    <div class="form-field"><label>Priorité</label>
+      <select id="sk-priority">
+        <option value="urgent">🔴 Urgent — Maintenant</option>
+        <option value="haute">🟠 Haute — D'ici sept 2026</option>
+        <option value="medium">🟡 Avant de postuler</option>
+        <option value="culture">🔵 Culture sectorielle</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="addSkill()">Ajouter</button>
+      <button class="btn-secondary" onclick="closeModal('modal-skill')">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- CANDIDATURE MODAL -->
+<div class="modal-overlay" id="modal-cand">
+  <div class="modal">
+    <h3>Nouvelle candidature</h3>
+    <div class="form-field"><label>Entreprise</label><input type="text" id="c-entreprise" placeholder="ex: Schneider Electric"></div>
+    <div class="form-field"><label>Poste</label><input type="text" id="c-poste" placeholder="ex: Stage ingénieur énergie GTB"></div>
+    <div class="form-field"><label>Lieu</label><input type="text" id="c-lieu" placeholder="ex: Rueil-Malmaison (92)"></div>
+    <div class="form-field"><label>Date</label><input type="date" id="c-date"></div>
+    <div class="form-field"><label>Statut</label>
+      <select id="c-statut">
+        <option value="postuler">À postuler</option>
+        <option value="postule">Postulé</option>
+        <option value="relance">Relancé</option>
+        <option value="entretien">Entretien</option>
+        <option value="refuse">Refusé</option>
+        <option value="accepte">Accepté 🎉</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="addCandidature()">Ajouter</button>
+      <button class="btn-secondary" onclick="closeModal('modal-cand')">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===================== UTILS =====================
+function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){} }
+function load(key, def) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch(e){ return def; } }
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m => m.addEventListener('click', function(e){ if(e.target===this) this.classList.remove('open'); }));
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+
+// COUNTDOWN
+function updateCountdown() {
+  const target = new Date('2027-04-01');
+  const now = new Date();
+  document.getElementById('countdown').textContent = Math.ceil((target-now)/(864e5));
+  document.getElementById('months-left').textContent = Math.ceil((target-now)/(864e5*30));
+}
+updateCountdown();
+
+// ===================== ROADMAP =====================
+const defaultRoadmap = [
+  { id: 1, period: 'Mai – Août 2026', title: 'Phase 1 : Exploration & montée en compétences', status: 'now',
+    tasks: [
+      { text: 'Explorer les offres sans postuler (repérer mots-clés)', done: false },
+      { text: 'Apprendre Power BI (tutoriels YouTube)', done: false },
+      { text: 'Optimiser profil LinkedIn', done: false },
+      { text: 'Commencer trame de CV', done: false },
+      { text: 'Se cultiver sur GTB / HVAC / data centers', done: false }
+    ]
+  },
+  { id: 2, period: 'Septembre 2026', title: 'Phase 2 : Préparation des dossiers', status: 'future',
+    tasks: [
+      { text: 'Finaliser CV (version GTB + version Data Center)', done: false },
+      { text: 'Rédiger 2-3 trames de lettre de motivation', done: false },
+      { text: 'Optimiser CV pour les ATS (mots-clés)', done: false },
+      { text: 'Activer alertes sur tous les sites de recherche', done: false }
+    ]
+  },
+  { id: 3, period: 'Octobre – Décembre 2026', title: 'Phase 3 : Candidatures actives', status: 'future',
+    tasks: [
+      { text: 'Postuler aux offres publiées (Schneider, VINCI, SPIE, APL…)', done: false },
+      { text: 'Envoyer candidatures spontanées', done: false },
+      { text: 'Suivre et relancer dans ce dossier', done: false },
+      { text: 'Préparer les entretiens', done: false }
+    ]
+  },
+  { id: 4, period: 'Janvier – Mars 2027', title: 'Phase 4 : Finalisations & entretiens', status: 'future',
+    tasks: [
+      { text: 'Relances si pas de réponse', done: false },
+      { text: 'Entretiens et décisions', done: false },
+      { text: 'Convention de stage avec ECE Paris', done: false }
+    ]
+  },
+  { id: 5, period: 'Avril 2027', title: '🎯 Début du stage', status: 'future',
+    tasks: [{ text: 'Mission accomplie 🎉', done: false }]
+  }
+];
+
+let roadmap = load('roadmap', defaultRoadmap);
+
+function saveRoadmap() { save('roadmap', roadmap); }
+
+function renderRoadmap() {
+  const el = document.getElementById('timeline-list');
+  el.innerHTML = '';
+  roadmap.forEach((step, si) => {
+    const dot = `<div class="timeline-dot ${step.status}"></div>`;
+    const tasksHtml = step.tasks.map((t, ti) => `
+      <div class="task-row">
+        <div class="task-check ${t.done?'checked':''}" onclick="toggleTask(${si},${ti})"></div>
+        <span class="task-text ${t.done?'done-text':''}">${t.text}</span>
+        <button class="btn-icon" onclick="removeTask(${si},${ti})" title="Supprimer">×</button>
+      </div>
+    `).join('');
+
+    const item = document.createElement('div');
+    item.className = 'timeline-item';
+    item.innerHTML = `
+      ${dot}
+      <div class="timeline-header">
+        <div class="timeline-meta">
+          <div class="timeline-period" id="rm-period-${si}" onclick="editRoadmapField(${si},'period')">${step.period}</div>
+          <div class="timeline-title" id="rm-title-${si}" onclick="editRoadmapField(${si},'title')">${step.title}</div>
+        </div>
+        <div class="timeline-actions">
+          <select class="cand-status-select" onchange="changeRoadmapStatus(${si},this.value)" title="Statut">
+            <option value="done" ${step.status==='done'?'selected':''}>✓ Fait</option>
+            <option value="now" ${step.status==='now'?'selected':''}>● En cours</option>
+            <option value="future" ${step.status==='future'?'selected':''}>○ À venir</option>
+          </select>
+          <button class="btn-icon" onclick="removeRoadmapStep(${si})" title="Supprimer">×</button>
+        </div>
+      </div>
+      <div class="timeline-tasks">
+        <div id="tasks-${si}">${tasksHtml}</div>
+        <div class="add-task-row">
+          <input type="text" id="new-task-${si}" placeholder="Ajouter une tâche…" onkeydown="if(event.key==='Enter')addTask(${si})">
+          <button onclick="addTask(${si})">+ Ajouter</button>
+        </div>
+      </div>
+    `;
+    el.appendChild(item);
+  });
+}
+
+function editRoadmapField(si, field) {
+  const elId = `rm-${field}-${si}`;
+  const el = document.getElementById(elId);
+  const current = roadmap[si][field];
+  const inp = document.createElement('input');
+  inp.className = `inline-input ${field==='title'?'title-input':''}`;
+  inp.value = current;
+  inp.onblur = () => { roadmap[si][field] = inp.value; saveRoadmap(); renderRoadmap(); };
+  inp.onkeydown = (e) => { if(e.key==='Enter') inp.blur(); };
+  el.innerHTML = '';
+  el.appendChild(inp);
+  inp.focus();
+}
+
+function changeRoadmapStatus(si, val) { roadmap[si].status = val; saveRoadmap(); renderRoadmap(); }
+function removeRoadmapStep(si) { if(confirm('Supprimer cette étape ?')) { roadmap.splice(si,1); saveRoadmap(); renderRoadmap(); } }
+function toggleTask(si, ti) { roadmap[si].tasks[ti].done = !roadmap[si].tasks[ti].done; saveRoadmap(); renderRoadmap(); }
+function removeTask(si, ti) { roadmap[si].tasks.splice(ti,1); saveRoadmap(); renderRoadmap(); }
+function addTask(si) {
+  const inp = document.getElementById(`new-task-${si}`);
+  if(!inp.value.trim()) return;
+  roadmap[si].tasks.push({ text: inp.value.trim(), done: false });
+  saveRoadmap(); renderRoadmap();
+}
+function addRoadmapStep() {
+  const period = document.getElementById('rm-period').value.trim();
+  const title = document.getElementById('rm-title').value.trim();
+  const status = document.getElementById('rm-status').value;
+  if(!title) return;
+  roadmap.push({ id: Date.now(), period, title, status, tasks: [] });
+  saveRoadmap(); renderRoadmap();
+  closeModal('modal-roadmap');
+  document.getElementById('rm-period').value=''; document.getElementById('rm-title').value='';
+}
+renderRoadmap();
+
+// ===================== SITES =====================
+const defaultSites = {
+  general: [
+    { name: 'LinkedIn Jobs', url: 'https://linkedin.com/jobs', desc: 'Indispensable. Créer des alertes + optimiser ton profil pour être trouvée.' },
+    { name: 'Welcome to the Jungle', url: 'https://welcometothejungle.com', desc: 'Très utilisé par les grandes entreprises tech & énergie. Bonnes fiches entreprises.' },
+    { name: 'Indeed', url: 'https://fr.indeed.com', desc: 'Le plus grand volume d\'offres. Alertes : "stage ingénieur énergie Paris", "GTB IDF".' },
+    { name: 'Glassdoor', url: 'https://glassdoor.fr', desc: 'Avis salariés + offres. Utile pour préparer tes entretiens.' },
+  ],
+  specialise: [
+    { name: 'JobTeaser', url: 'https://jobteaser.com', desc: 'LA plateforme des écoles d\'ingénieurs. Très important — vérifier si ECE Paris y est connectée.' },
+    { name: 'Emploi Environnement', url: 'https://emploi-environnement.com', desc: 'Spécialisé énergie, environnement, développement durable. Beaucoup d\'offres dans ton domaine.' },
+    { name: 'APEC', url: 'https://apec.fr', desc: 'Offres stages fin d\'études chez les grands groupes.' },
+    { name: 'HelloWork', url: 'https://hellowork.com', desc: 'Bonne interface, bien référencé pour stages ingénieurs.' },
+    { name: 'Portail Carrières ECE Paris', url: 'https://ece.fr', desc: 'Ne pas négliger le bureau des stages. Offres exclusives parfois publiées.' },
+  ],
+  direct: [
+    { name: 'Schneider Electric Careers', url: 'https://careers.se.com', desc: 'Nouvelles offres stage publiées entre octobre et février.' },
+    { name: 'Siemens Careers', url: 'https://siemens.com/careers', desc: 'Smart building, automatisation, énergie.' },
+    { name: 'EDF Careers', url: 'https://recrutement.edf.com', desc: 'Smart grids, énergies renouvelables, ingénierie énergie.' },
+    { name: 'Equinix Careers', url: 'https://careers.equinix.com', desc: 'Data centers. Programme Pathways to Tech 2026.' },
+    { name: 'AWS Jobs', url: 'https://amazon.jobs', desc: 'Infrastructure cloud & data centers. Anglais requis.' },
+    { name: 'APL Data Center', url: 'https://jobs.apl-datacenter.com', desc: '1er cabinet conseil data center France. Montrouge 92.' },
+    { name: 'VINCI Energies Jobs', url: 'https://jobs.vinci-energies.com', desc: 'Smart building, GTB, efficacité énergétique IDF.' },
+  ],
+  autre: []
+};
+
+let sitesData = load('sites', defaultSites);
+function saveSites() { save('sites', sitesData); }
+
+const catConfig = {
+  general: { label: '🔎 Plateformes généralistes', accent: 'card-accent-green' },
+  specialise: { label: '🎓 Spécialisé ingénieurs / grandes écoles', accent: 'card-accent-blue' },
+  direct: { label: '🏢 Sites carrières entreprises — candidatures directes', accent: 'card-accent-orange' },
+  autre: { label: '📌 Autres', accent: 'card-accent-red' }
+};
+
+function renderSites() {
+  const el = document.getElementById('sites-list');
+  el.innerHTML = '';
+  Object.entries(catConfig).forEach(([cat, cfg]) => {
+    const sites = sitesData[cat] || [];
+    if(!sites.length) return;
+    const div = document.createElement('div');
+    div.innerHTML = `<div class="divider">${cfg.label} — ${sites.length} site(s)</div>`;
+    const grid = document.createElement('div');
+    grid.className = 'grid-2';
+    sites.forEach((s, i) => {
+      const card = document.createElement('div');
+      card.className = `site-card ${cfg.accent}`;
+      card.innerHTML = `
+        <div class="site-card-top">
+          <div>
+            <div class="card-label">${cfg.label.split(' ').slice(1,3).join(' ')}</div>
+            <div class="card-title">${s.name}</div>
+          </div>
+          <div class="site-card-actions">
+            <button class="btn-icon" onclick="removeSite('${cat}',${i})" title="Supprimer">×</button>
+          </div>
+        </div>
+        <div class="card-desc">${s.desc}</div>
+        <a class="card-link" href="${s.url}" target="_blank">→ ${s.url.replace('https://','')}</a>
+      `;
+      grid.appendChild(card);
+    });
+    div.appendChild(grid);
+    el.appendChild(div);
+  });
+}
+
+function removeSite(cat, i) { sitesData[cat].splice(i,1); saveSites(); renderSites(); }
+function addSite() {
+  const name = document.getElementById('site-name').value.trim();
+  const url = document.getElementById('site-url').value.trim();
+  const desc = document.getElementById('site-desc').value.trim();
+  const cat = document.getElementById('site-cat').value;
+  if(!name) return;
+  if(!sitesData[cat]) sitesData[cat] = [];
+  sitesData[cat].push({ name, url: url||'#', desc });
+  saveSites(); renderSites();
+  closeModal('modal-site');
+  ['site-name','site-url','site-desc'].forEach(id => document.getElementById(id).value='');
+}
+renderSites();
+
+// ===================== ENTREPRISES =====================
+const defaultEntreprises = [
+  // P1
+  { name: 'Schneider Electric', sector: 'Énergie / Automatisation · Rueil-Malmaison', priority: '1', contacted: false },
+  { name: 'Siemens', sector: 'Énergie / Automatisation · Paris', priority: '1', contacted: false },
+  { name: 'ABB', sector: 'Énergie / Automatisation · Paris', priority: '1', contacted: false },
+  { name: 'Hitachi Energy', sector: 'Smart Grids · Paris', priority: '1', contacted: false },
+  { name: 'RTE', sector: 'Smart Grids · Courbevoie 92', priority: '1', contacted: false },
+  { name: 'EDF', sector: 'Énergie / Smart Grids · Paris', priority: '1', contacted: false },
+  // P2
+  { name: 'VINCI Energies', sector: 'Smart Building / GTB · IDF', priority: '2', contacted: false },
+  { name: 'SPIE', sector: 'Smart Building / GTB · IDF', priority: '2', contacted: false },
+  { name: 'Bouygues Energies & Services', sector: 'Smart Building · IDF', priority: '2', contacted: false },
+  // P3
+  { name: 'Equinix', sector: 'Data Centers · Paris', priority: '3', contacted: false },
+  { name: 'Digital Realty', sector: 'Data Centers · Paris', priority: '3', contacted: false },
+  { name: 'AWS (Amazon Web Services)', sector: 'Data Centers / Cloud · Paris', priority: '3', contacted: false },
+  { name: 'Microsoft', sector: 'Data Centers / Cloud · Paris', priority: '3', contacted: false },
+  { name: 'Google', sector: 'Data Centers / Cloud · Paris', priority: '3', contacted: false },
+  { name: 'APL Data Center', sector: 'Data Centers · Montrouge 92', priority: '3', contacted: false },
+  // P4
+  { name: 'Capgemini Invent', sector: 'Conseil / Énergie / Transition · Paris', priority: '4', contacted: false },
+  { name: 'Accenture', sector: 'Conseil / Transition énergétique · Paris', priority: '4', contacted: false },
+  { name: 'WSP', sector: 'Conseil ingénierie énergie · Paris', priority: '4', contacted: false },
+];
+
+let entreprises = load('entreprises', defaultEntreprises);
+function saveEntreprises() { save('entreprises', entreprises); }
+
+const prioConfig = {
+  '1': { label: '🥇 Priorité 1 — Énergie / Automatisation', accent: 'card-accent-green' },
+  '2': { label: '🥈 Priorité 2 — Smart Building / Infrastructure', accent: 'card-accent-blue' },
+  '3': { label: '🥉 Priorité 3 — Data Centers', accent: 'card-accent-orange' },
+  '4': { label: '4 — Conseil / Transition énergétique', accent: 'card-accent-red' },
+};
+
+function renderEntreprises() {
+  const el = document.getElementById('entreprises-list');
+  el.innerHTML = '';
+  ['1','2','3','4'].forEach(p => {
+    const list = entreprises.filter((e,i) => e.priority===p).map((e,_) => ({ e, i: entreprises.indexOf(e) }));
+    if(!list.length) return;
+    const cfg = prioConfig[p];
+    const div = document.createElement('div');
+    div.innerHTML = `<div class="divider">${cfg.label}</div>`;
+    const grid = document.createElement('div');
+    grid.className = 'grid-2';
+    list.forEach(({ e, i }) => {
+      const card = document.createElement('div');
+      card.className = `entreprise-card ${cfg.accent}`;
+      card.innerHTML = `
+        <div class="entreprise-check ${e.contacted?'checked':''}" onclick="toggleEntreprise(${i})" title="${e.contacted?'Contactée':'Pas encore contactée'}"></div>
+        <div class="entreprise-info">
+          <div class="entreprise-name">${e.name}</div>
+          <div class="entreprise-sector">${e.sector}</div>
+          ${e.contacted ? '<span class="tag tag-blue" style="margin-top:6px;display:inline-block;font-size:0.6rem">✓ Contactée</span>' : ''}
+        </div>
+        <div class="entreprise-actions">
+          <button class="btn-icon" onclick="removeEntreprise(${i})" title="Supprimer">×</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+    div.appendChild(grid);
+    el.appendChild(div);
+  });
+}
+
+function toggleEntreprise(i) { entreprises[i].contacted = !entreprises[i].contacted; saveEntreprises(); renderEntreprises(); }
+function removeEntreprise(i) { entreprises.splice(i,1); saveEntreprises(); renderEntreprises(); }
+function addEntreprise() {
+  const name = document.getElementById('ent-name').value.trim();
+  const sector = document.getElementById('ent-sector').value.trim();
+  const priority = document.getElementById('ent-priority').value;
+  if(!name) return;
+  entreprises.push({ name, sector, priority, contacted: false });
+  saveEntreprises(); renderEntreprises();
+  closeModal('modal-entreprise');
+  document.getElementById('ent-name').value=''; document.getElementById('ent-sector').value='';
+}
+renderEntreprises();
+
+// ===================== COMPETENCES =====================
+const defaultSkills = [
+  // URGENT
+  { id:1, name:'Power BI', desc:'Visualisation données énergie · Demandé dans toutes les offres', priority:'urgent', checked:false, notes:'',
+    steps:[ {text:'Tutoriels YouTube (chaîne Guy in a Cube)', done:false}, {text:'Créer un mini dashboard données énergie', done:false}, {text:'Maîtriser les relations entre tables', done:false} ] },
+  { id:2, name:'Excel avancé', desc:'TCD, formules complexes, graphiques · Base de tout stage ingénieur', priority:'urgent', checked:false, notes:'',
+    steps:[ {text:'Tableaux croisés dynamiques', done:false}, {text:'Fonctions INDEX/EQUIV, RECHERCHEV', done:false}, {text:'Graphiques dynamiques', done:false} ] },
+  { id:3, name:'LinkedIn optimisé', desc:'Photo pro, titre "Energy & Smart Systems Engineer", résumé, compétences', priority:'urgent', checked:false, notes:'',
+    steps:[ {text:'Photo professionnelle', done:false}, {text:'Titre accrocheur + résumé', done:false}, {text:'Lister toutes les compétences techniques', done:false}, {text:'Activer "Open to work"', done:false} ] },
+  // HAUTE
+  { id:4, name:'Réseaux électriques BT/HT', desc:'Bases distribution électrique · Fondation énergie', priority:'haute', checked:false, notes:'',
+    steps:[ {text:'Comprendre BT (basse tension) vs HT (haute tension)', done:false}, {text:'Lecture de schémas électriques simples', done:false} ] },
+  { id:5, name:'Culture GTB / GTC', desc:'Gestion technique des bâtiments · Lire articles Schneider EcoStruxure', priority:'haute', checked:false, notes:'',
+    steps:[ {text:'Comprendre ce qu\'est la GTB (YouTube + articles)', done:false}, {text:'Regarder démos EcoStruxure Schneider', done:false}, {text:'Notions BACnet / Modbus (protocoles GTB)', done:false} ] },
+  { id:6, name:'HVAC — notions', desc:'Chauffage, ventilation, climatisation · Complémente Thermique du Bâtiment ECE', priority:'haute', checked:false, notes:'',
+    steps:[ {text:'Comprendre les systèmes CVC (chauffage/ventilation/clim)', done:false}, {text:'Lien HVAC et efficacité énergétique bâtiment', done:false} ] },
+  { id:7, name:'Smart Grids — culture', desc:'Réseaux électriques intelligents · RTE, EDF, Hitachi', priority:'haute', checked:false, notes:'',
+    steps:[ {text:'Lire rapport RTE sur transition énergétique', done:false}, {text:'Comprendre demand response et stockage énergie', done:false} ] },
+  { id:8, name:'Python — data énergie', desc:'Approfondir pandas / matplotlib pour analyse consommation', priority:'haute', checked:false, notes:'',
+    steps:[ {text:'Revoir les bases pandas (DataFrames)', done:false}, {text:'Faire un mini projet : analyser des données de consommation CSV', done:false} ] },
+  { id:9, name:'Anglais technique énergie', desc:'Entretiens possibles chez Equinix/Hitachi/Siemens · Podcasts + articles', priority:'haute', checked:false, notes:'',
+    steps:[ {text:'Lire 2 articles/semaine en anglais sur l\'énergie', done:false}, {text:'Écouter un podcast énergie en anglais', done:false}, {text:'Apprendre le vocabulaire clé : grid, substation, HVAC, PUE…', done:false} ] },
+  // MEDIUM
+  { id:10, name:'CV optimisé ATS', desc:'Format propre, mots-clés secteur, 1 page · 2 versions : GTB + Data Center', priority:'medium', checked:false, notes:'',
+    steps:[ {text:'Pas de tableau ni d\'image dans le CV', done:false}, {text:'Mots-clés : energy, smart grid, HVAC, automation, SCADA', done:false}, {text:'Titre : "Ingénieur Énergie & Systèmes Intelligents"', done:false}, {text:'Faire relire par quelqu\'un du secteur ou via LinkedIn', done:false} ] },
+  { id:11, name:'Lettres de motivation types', desc:'3 trames adaptables : Smart Building / Data Center / Smart Grid', priority:'medium', checked:false, notes:'',
+    steps:[ {text:'Structure : Pourquoi énergie intelligente', done:false}, {text:'Pourquoi cette entreprise (recherche = obligatoire)', done:false}, {text:'Tes compétences techniques + cours ECE pertinents', done:false}, {text:'Projet pro (smart systems / data centers)', done:false} ] },
+  { id:12, name:'Pitch de 2 minutes', desc:'"Parlez-moi de vous" — version claire parcours ECE + orientation énergie', priority:'medium', checked:false, notes:'',
+    steps:[ {text:'Rédiger le pitch à l\'écrit', done:false}, {text:'S\'entraîner à voix haute', done:false}, {text:'Adapter selon le type d\'entreprise', done:false} ] },
+  // CULTURE
+  { id:13, name:'Culture data centers (énergie)', desc:'PUE, refroidissement, alimentation UPS · YouTube : "data center energy"', priority:'culture', checked:false, notes:'',
+    steps:[ {text:'Comprendre le PUE (Power Usage Effectiveness)', done:false}, {text:'Systèmes de refroidissement data center', done:false}, {text:'Alimentation UPS et redondance', done:false} ] },
+  { id:14, name:'SCADA — concepts', desc:'Supervision industrielle · Niveau notionnel pour les offres automatisation', priority:'culture', checked:false, notes:'',
+    steps:[ {text:'Comprendre ce qu\'est un SCADA', done:false}, {text:'Différence GTB (bâtiment) vs SCADA (industrie)', done:false} ] },
+  { id:15, name:'Réglementation énergie bâtiment', desc:'RE2020, décret BACS, HQE · Mentionnés dans les offres GTB', priority:'culture', checked:false, notes:'',
+    steps:[ {text:'Lire résumé RE2020', done:false}, {text:'Comprendre le décret BACS', done:false} ] },
+  { id:16, name:'Veille sectorielle', desc:'Suivre Schneider, RTE, ENGIE sur LinkedIn · Révolution Énergétique', priority:'culture', checked:false, notes:'',
+    steps:[ {text:'S\'abonner à Révolution Énergétique (newsletter)', done:false}, {text:'Suivre pages LinkedIn : Schneider Electric, RTE, Equinix', done:false} ] },
+];
+
+let skills = load('skills2', defaultSkills);
+function saveSkills() { save('skills2', skills); }
+
+const prioSkillCfg = {
+  urgent: { label: '🔴 Priorité absolue — Maintenant', tag: 'tag-red', tagLabel: 'Urgent' },
+  haute: { label: '🟠 Priorité haute — D\'ici sept 2026', tag: 'tag-orange', tagLabel: 'Haute' },
+  medium: { label: '🟡 Avant de postuler — Sept/Oct 2026', tag: 'tag-green', tagLabel: 'Sept 26' },
+  culture: { label: '🔵 Culture sectorielle — En continu', tag: 'tag-blue', tagLabel: 'Culture' },
+};
+
+function renderSkills() {
+  const el = document.getElementById('skills-list');
+  el.innerHTML = '';
+  const total = skills.length;
+  const done = skills.filter(s => s.checked).length;
+  document.getElementById('skill-progress-text').textContent = `${done} / ${total}`;
+  document.getElementById('skill-progress-fill').style.width = total ? `${(done/total)*100}%` : '0%';
+
+  ['urgent','haute','medium','culture'].forEach(p => {
+    const list = skills.map((s,i) => ({s,i})).filter(({s}) => s.priority===p);
+    if(!list.length) return;
+    const cfg = prioSkillCfg[p];
+    el.insertAdjacentHTML('beforeend', `<div class="divider">${cfg.label}</div>`);
+    list.forEach(({s, i}) => {
+      const stepsHtml = s.steps.map((st, si) => `
+        <div class="skill-step-row">
+          <div class="step-check ${st.done?'checked':''}" onclick="toggleStep(${i},${si})"></div>
+          <span class="step-text ${st.done?'done':''}">${st.text}</span>
+          <button class="btn-icon" onclick="removeStep(${i},${si})">×</button>
+        </div>
+      `).join('');
+
+      const block = document.createElement('div');
+      block.className = 'skill-block';
+      block.innerHTML = `
+        <div class="skill-header" onclick="toggleSkillBody(${i}, event)">
+          <div class="skill-main-check ${s.checked?'checked':''}" onclick="event.stopPropagation();toggleSkillCheck(${i})"></div>
+          <div class="skill-header-info">
+            <div class="skill-header-name">${s.name}</div>
+            <div class="skill-header-sub">${s.desc}</div>
+          </div>
+          <span class="tag ${cfg.tag}" style="margin-right:8px;flex-shrink:0">${cfg.tagLabel}</span>
+          <button class="btn-icon" onclick="event.stopPropagation();removeSkill(${i})">×</button>
+          <span class="skill-chevron" id="chev-${i}">▼</span>
+        </div>
+        <div class="skill-body" id="sbody-${i}">
+          <div class="skill-steps-title">Étapes d'apprentissage</div>
+          <div id="steps-${i}">${stepsHtml}</div>
+          <div class="add-task-row" style="margin-top:8px">
+            <input type="text" id="new-step-${i}" placeholder="Ajouter une étape…" onkeydown="if(event.key==='Enter')addStep(${i})">
+            <button onclick="addStep(${i})">+ Ajouter</button>
+          </div>
+          <textarea class="skill-notes" placeholder="📝 Mes notes, ressources, ce que j'ai appris…" onchange="saveNote(${i},this.value)">${s.notes||''}</textarea>
+        </div>
+      `;
+      el.appendChild(block);
+    });
+  });
+}
+
+function toggleSkillBody(i, e) {
+  const body = document.getElementById(`sbody-${i}`);
+  const chev = document.getElementById(`chev-${i}`);
+  body.classList.toggle('open');
+  chev.classList.toggle('open');
+}
+function toggleSkillCheck(i) { skills[i].checked = !skills[i].checked; saveSkills(); renderSkills(); }
+function toggleStep(si, ti) { skills[si].steps[ti].done = !skills[si].steps[ti].done; saveSkills(); renderSkills(); }
+function removeStep(si, ti) { skills[si].steps.splice(ti,1); saveSkills(); renderSkills(); }
+function removeSkill(i) { skills.splice(i,1); saveSkills(); renderSkills(); }
+function saveNote(i, val) { skills[i].notes = val; saveSkills(); }
+function addStep(si) {
+  const inp = document.getElementById(`new-step-${si}`);
+  if(!inp.value.trim()) return;
+  skills[si].steps.push({ text: inp.value.trim(), done: false });
+  saveSkills(); renderSkills();
+  // reopen
+  setTimeout(() => {
+    const body = document.getElementById(`sbody-${si}`);
+    const chev = document.getElementById(`chev-${si}`);
+    if(body) { body.classList.add('open'); chev.classList.add('open'); }
+  }, 50);
+}
+function addSkill() {
+  const name = document.getElementById('sk-name').value.trim();
+  const desc = document.getElementById('sk-desc').value.trim();
+  const priority = document.getElementById('sk-priority').value;
+  if(!name) return;
+  skills.push({ id: Date.now(), name, desc, priority, checked: false, notes: '', steps: [] });
+  saveSkills(); renderSkills();
+  closeModal('modal-skill');
+  document.getElementById('sk-name').value=''; document.getElementById('sk-desc').value='';
+}
+renderSkills();
+
+// ===================== CANDIDATURES =====================
+const statusConfig = {
+  postuler: { label: 'À postuler', grp: 'sg-postuler' },
+  postule:  { label: 'Postulé', grp: 'sg-postule' },
+  relance:  { label: 'Relancé', grp: 'sg-relance' },
+  entretien:{ label: 'Entretien 🤝', grp: 'sg-entretien' },
+  refuse:   { label: 'Refusé', grp: 'sg-refuse' },
+  accepte:  { label: 'Accepté 🎉', grp: 'sg-accepte' },
+};
+
+let candidatures = load('cands', []);
+function saveCands() { save('cands', candidatures); }
+
+function renderCands() {
+  const el = document.getElementById('cand-list');
+  el.innerHTML = '';
+  const order = ['accepte','entretien','relance','postule','postuler','refuse'];
+  order.forEach(status => {
+    const list = candidatures.map((c,i) => ({c,i})).filter(({c}) => c.statut===status);
+    if(!list.length) return;
+    const cfg = statusConfig[status];
+    const grp = document.createElement('div');
+    grp.className = `status-group ${cfg.grp}`;
+    grp.innerHTML = `<div class="status-group-header">${cfg.label} — ${list.length}</div>`;
+    list.forEach(({c, i}) => {
+      const row = document.createElement('div');
+      row.className = 'cand-row';
+      row.innerHTML = `
+        <div class="cand-entreprise">${c.entreprise}</div>
+        <div class="cand-poste">${c.poste||'—'}</div>
+        <div class="cand-lieu">${c.lieu||''}</div>
+        <div class="cand-date">${c.date||''}</div>
+        <select class="cand-status-select" onchange="changeStatus(${i},this.value)">
+          ${Object.entries(statusConfig).map(([k,v]) => `<option value="${k}" ${c.statut===k?'selected':''}>${v.label}</option>`).join('')}
+        </select>
+        <div class="cand-actions">
+          <button class="btn-icon" onclick="removeCand(${i})" title="Supprimer">×</button>
+        </div>
+      `;
+      grp.appendChild(row);
+    });
+    el.appendChild(grp);
+  });
+  // stats
+  document.getElementById('cs-total').textContent = candidatures.length;
+  document.getElementById('cs-postule').textContent = candidatures.filter(c=>['postule','relance','entretien'].includes(c.statut)).length;
+  document.getElementById('cs-entretien').textContent = candidatures.filter(c=>c.statut==='entretien').length;
+  document.getElementById('cs-accepte').textContent = candidatures.filter(c=>c.statut==='accepte').length;
+}
+
+function changeStatus(i, val) { candidatures[i].statut = val; saveCands(); renderCands(); }
+function removeCand(i) { candidatures.splice(i,1); saveCands(); renderCands(); }
+function addCandidature() {
+  const e = document.getElementById('c-entreprise').value.trim();
+  if(!e) return;
+  candidatures.push({
+    entreprise: e,
+    poste: document.getElementById('c-poste').value.trim(),
+    lieu: document.getElementById('c-lieu').value.trim(),
+    date: document.getElementById('c-date').value,
+    statut: document.getElementById('c-statut').value,
+  });
+  saveCands(); renderCands();
+  closeModal('modal-cand');
+  ['c-entreprise','c-poste','c-lieu','c-date'].forEach(id => document.getElementById(id).value='');
+}
+renderCands();
+</script>
+</body>
+</html>
